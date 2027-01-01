@@ -3,179 +3,68 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Opportunity Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCV - Build Your CV</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#172033}
-header{background:#142b50;color:white;padding:25px 6%}
-header h1{margin:0;font-size:27px}
-header p{color:#cbd5e1}
-nav{background:white;padding:14px 6%;display:flex;gap:20px;overflow:auto}
-nav button{background:none;color:#172033;padding:8px}
-main{max-width:850px;margin:25px auto;padding:0 16px}
-h2{margin-top:28px}
-input,select{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:7px;margin:7px 0;font-size:15px;background:white}
-button{background:#2563eb;color:white;border:0;padding:11px 16px;border-radius:7px;cursor:pointer}
-.card{background:white;border-radius:10px;padding:18px;margin:13px 0;box-shadow:0 2px 8px #0000000b}
-.card h3{margin:0 0 8px}
-.muted{color:#64748b;font-size:14px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.secondary{background:#e8eefb;color:#1d4ed8}
-.danger{background:#fee2e2;color:#991b1b}
-.panel{display:none}
-.panel.active{display:block}
-.stat{display:inline-block;background:white;padding:15px;margin:5px;border-radius:8px}
-footer{text-align:center;color:#64748b;padding:30px}
+body{margin:0;font-family:Arial;background:#f3f5fa;color:#172033}
+header{background:#142b50;color:white;padding:22px;text-align:center}
+main{max-width:650px;margin:25px auto;padding:20px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #0001}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
+textarea{min-height:90px}
+button{background:#1765c1;color:white;border:0;padding:14px;border-radius:7px;width:100%;font-size:16px;cursor:pointer}
+h2{margin-top:0}
+#preview{display:none;background:white;padding:25px;margin-top:20px;border:1px solid #ddd}
+@media print{header,form,.hide-print{display:none}body{background:white}#preview{display:block;border:0}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>Opportunity Hub</h1>
-<p>Discover opportunities. Build your future.</p>
+<h1>SmartCV</h1>
+<p>Build a professional CV in minutes.</p>
 </header>
-
-<nav>
-<button onclick="show('discover')">Discover</button>
-<button onclick="show('saved')">Saved</button>
-<button onclick="show('applications')">Applications</button>
-<button onclick="show('add')">Add opportunity</button>
-</nav>
-
 <main>
-
-<section id="discover" class="panel active">
-<h2>Discover opportunities</h2>
-<input id="search" placeholder="Search opportunities..." oninput="render()">
-<select id="filter" onchange="render()">
-<option value="">All categories</option>
-<option>Remote Jobs</option>
-<option>Internships</option>
-<option>Graduate Programmes</option>
-<option>Other</option>
-</select>
-<div id="listing"></div>
-</section>
-
-<section id="saved" class="panel">
-<h2>Saved opportunities</h2>
-<div id="savedList"></div>
-</section>
-
-<section id="applications" class="panel">
-<h2>My applications</h2>
-<div id="applicationList"></div>
-</section>
-
-<section id="add" class="panel">
-<h2>Add an opportunity</h2>
-<input id="title" placeholder="Opportunity title">
-<input id="company" placeholder="Company or organisation">
-<select id="category">
-<option>Remote Jobs</option>
-<option>Internships</option>
-<option>Graduate Programmes</option>
-<option>Other</option>
-</select>
-<input id="location" placeholder="Location">
-<input id="link" placeholder="Application URL (optional)">
-<button onclick="addOpportunity()">Add opportunity</button>
-<p class="muted">Only add opportunities you have verified.</p>
-</section>
-
+<div class="card">
+<h2>Create your CV</h2>
+<form id="cvForm">
+<label>Full name</label>
+<input id="name" required placeholder="Your full name">
+<label>Email address</label>
+<input id="email" type="email" required placeholder="Your email">
+<label>Phone number</label>
+<input id="phone" placeholder="Your phone number">
+<label>Professional summary</label>
+<textarea id="summary" placeholder="Tell employers about yourself"></textarea>
+<label>Education</label>
+<textarea id="education" placeholder="Your education"></textarea>
+<label>Work experience</label>
+<textarea id="experience" placeholder="Your experience"></textarea>
+<label>Skills</label>
+<textarea id="skills" placeholder="Your skills"></textarea>
+<button type="submit">Generate my CV</button>
+</form>
+</div>
+<div id="preview">
+<h1 id="pname"></h1>
+<p id="pcontact"></p>
+<h3>Professional Summary</h3><p id="psummary"></p>
+<h3>Education</h3><p id="peducation"></p>
+<h3>Experience</h3><p id="pexperience"></p>
+<h3>Skills</h3><p id="pskills"></p>
+<button class="hide-print" onclick="window.print()">Download / Print CV</button>
+</div>
 </main>
-
-<footer>Opportunity Hub © 2027</footer>
-
 <script>
-let opportunities=JSON.parse(localStorage.getItem("opportunities")||"[]");
-let saved=JSON.parse(localStorage.getItem("saved")||"[]");
-let applications=JSON.parse(localStorage.getItem("applications")||"[]");
-
-function store(){
-localStorage.setItem("opportunities",JSON.stringify(opportunities));
-localStorage.setItem("saved",JSON.stringify(saved));
-localStorage.setItem("applications",JSON.stringify(applications));
-}
-
-function show(id){
-document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-render();
-}
-
-function addOpportunity(){
-let title=document.getElementById("title").value.trim();
-let company=document.getElementById("company").value.trim();
-if(!title||!company){alert("Enter a title and organisation.");return;}
-opportunities.push({
-id:Date.now(),
-title,company,
-category:document.getElementById("category").value,
-location:document.getElementById("location").value.trim(),
-link:document.getElementById("link").value.trim()
+document.getElementById('cvForm').onsubmit=function(e){
+e.preventDefault();
+['name','email','phone','summary','education','experience','skills'].forEach(id=>{
+document.getElementById('p'+id).textContent=document.getElementById(id).value;
 });
-store();
-["title","company","location","link"].forEach(id=>document.getElementById(id).value="");
-alert("Opportunity added!");
-show("discover");
-}
-
-function saveJob(id){
-if(!saved.includes(id))saved.push(id);
-store();render();
-}
-
-function apply(id){
-if(!applications.includes(id))applications.push(id);
-store();render();
-}
-
-function removeSaved(id){
-saved=saved.filter(x=>x!==id);
-store();render();
-}
-
-function removeApplication(id){
-applications=applications.filter(x=>x!==id);
-store();render();
-}
-
-function card(job,mode){
-return `<div class="card">
-<h3>${escapeText(job.title)}</h3>
-<p><b>${escapeText(job.company)}</b></p>
-<p class="muted">${escapeText(job.category)} · ${escapeText(job.location||"Location not specified")}</p>
-<div class="actions">
-${mode!=="saved"&&!saved.includes(job.id)?`<button class="secondary" onclick="saveJob(${job.id})">Save</button>`:""}
-${mode!=="applications"?`<button onclick="apply(${job.id})">Track application</button>`:""}
-${mode==="saved"?`<button class="danger" onclick="removeSaved(${job.id})">Remove saved</button>`:""}
-${mode==="applications"?`<button class="danger" onclick="removeApplication(${job.id})">Remove</button>`:""}
-${job.link?`<button class="secondary" onclick="window.open('${safeUrl(job.link)}','_blank','noopener')">View opportunity</button>`:""}
-</div></div>`;
-}
-
-function escapeText(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function safeUrl(s){
-try{let u=new URL(s);return ["http:","https:"].includes(u.protocol)?u.href:"#";}
-catch(e){return "#";}
-}
-
-function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let f=document.getElementById("filter").value;
-let found=opportunities.filter(j=>
-(j.title+" "+j.company+" "+j.category+" "+j.location).toLowerCase().includes(q)&&(!f||j.category===f)
-);
-document.getElementById("listing").innerHTML=found.map(j=>card(j,"discover")).join("")||"<p>No opportunities found. Add one to get started.</p>";
-document.getElementById("savedList").innerHTML=saved.map(id=>opportunities.find(j=>j.id===id)).filter(Boolean).map(j=>card(j,"saved")).join("")||"<p>No saved opportunities yet.</p>";
-document.getElementById("applicationList").innerHTML=applications.map(id=>opportunities.find(j=>j.id===id)).filter(Boolean).map(j=>card(j,"applications")).join("")||"<p>No tracked applications yet.</p>";
-}
-render();
+document.getElementById('pcontact').textContent=
+document.getElementById('email').value+' | '+document.getElementById('phone').value;
+document.getElementById('preview').style.display='block';
+};
 </script>
 </body>
 </html>
