@@ -1,36 +1,125 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First Software</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      text-align: center;
-      padding: 60px 20px;
-    }
-
-    h1 {
-      color: #60a5fa;
-    }
-
-    button {
-      padding: 14px 25px;
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 8px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opportunity Hub</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #172033;
+}
+header {
+  background: #142b50;
+  color: white;
+  padding: 25px 20px;
+}
+header h1 { margin: 0; }
+header p { color: #cbd5e1; }
+main {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+.search {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ccd3df;
+  border-radius: 8px;
+  font-size: 16px;
+}
+h2 { margin-top: 30px; }
+.job {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0000000d;
+}
+.job h3 { margin-top: 0; }
+.job p { color: #64748b; }
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 17px;
+  cursor: pointer;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+}
+</style>
 </head>
 <body>
-  <h1>Welcome to My Software</h1>
-  <p>Our software journey starts here.</p>
-  <button onclick="alert('Welcome!')">
-    Get Started
-  </button>
+
+<header>
+  <h1>Opportunity Hub</h1>
+  <p>Discover opportunities. Build your future.</p>
+</header>
+
+<main>
+  <h2>Find Opportunities</h2>
+  <input class="search" id="search"
+    placeholder="Search opportunities..."
+    oninput="searchJobs()">
+
+  <h2>Explore</h2>
+
+  <div id="jobs">
+    <div class="job">
+      <h3>Remote Opportunities</h3>
+      <p>Explore work opportunities you can pursue online.</p>
+      <button onclick="saveJob('Remote Opportunities')">Save</button>
+    </div>
+
+    <div class="job">
+      <h3>Graduate Opportunities</h3>
+      <p>Discover opportunities for recent graduates.</p>
+      <button onclick="saveJob('Graduate Opportunities')">Save</button>
+    </div>
+
+    <div class="job">
+      <h3>Internships</h3>
+      <p>Find opportunities to gain practical experience.</p>
+      <button onclick="saveJob('Internships')">Save</button>
+    </div>
+  </div>
+
+  <h2>My Saved Opportunities</h2>
+  <ul id="saved"></ul>
+</main>
+
+<footer>
+  Opportunity Hub © 2027
+</footer>
+
+<script>
+function saveJob(name) {
+  const saved = document.getElementById("saved");
+  const item = document.createElement("li");
+  item.textContent = name;
+  saved.appendChild(item);
+}
+
+function searchJobs() {
+  const query = document.getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".job").forEach(job => {
+    job.style.display =
+      job.textContent.toLowerCase().includes(query)
+      ? "block" : "none";
+  });
+}
+</script>
+
 </body>
 </html>
