@@ -4,77 +4,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartCV - Build Your CV</title>
+<title>SmartCV | Build Your Future</title>
+<meta name="description" content="Create a professional CV with SmartCV. Present your skills, education and experience with confidence.">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
 <style>
+:root {
+  --navy:#102344;
+  --blue:#2864db;
+  --light:#f4f7fc;
+  --text:#24334b;
+  --muted:#718096;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f5fa;color:#172033}
-header{background:#142b50;color:white;padding:22px;text-align:center}
-main{max-width:650px;margin:25px auto;padding:20px}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #0001}
-input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
-textarea{min-height:90px}
-button{background:#1765c1;color:white;border:0;padding:14px;border-radius:7px;width:100%;font-size:16px;cursor:pointer}
-h2{margin-top:0}
-#preview{display:none;background:white;padding:25px;margin-top:20px;border:1px solid #ddd}
-@media print{header,form,.hide-print{display:none}body{background:white}#preview{display:block;border:0}}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--text);
+ background:var(--light);
+}
+nav{
+ background:white;
+ padding:18px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #e8edf5;
+}
+.logo{font-size:25px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--blue)}
+nav a{color:var(--text);text-decoration:none;font-weight:bold}
+.hero{
+ background:linear-gradient(120deg,#102344,#1e4c91);
+ color:white;
+ padding:75px 8%;
+ text-align:center;
+}
+.hero h1{font-size:clamp(34px,6vw,55px);margin:0 0 18px}
+.hero p{max-width:600px;margin:0 auto 28px;line-height:1.8;color:#dbe6fa}
+.button{
+ display:inline-block;
+ background:var(--blue);
+ color:white;
+ border:0;
+ padding:15px 24px;
+ border-radius:8px;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+ text-decoration:none;
+}
+.hero .button{background:white;color:var(--navy)}
+section{padding:50px 7%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:30px;color:var(--navy)}
+.section-title p{color:var(--muted);line-height:1.7}
+.features{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px;
+}
+.feature{
+ background:white;
+ padding:25px;
+ border-radius:12px;
+ border:1px solid #e6ebf3;
+}
+.feature h3{color:var(--navy)}
+.feature p{color:var(--muted);line-height:1.7}
+.builder{
+ max-width:850px;
+ margin:auto;
+ background:white;
+ padding:28px;
+ border-radius:15px;
+ box-shadow:0 8px 35px #182d5010;
+}
+label{display:block;font-weight:bold;margin:16px 0 7px}
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #d7dfeb;
+ border-radius:7px;
+ font-size:15px;
+ font-family:inherit;
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{
+ outline:2px solid #b8ceff;
+ border-color:var(--blue);
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.full{grid-column:1/-1}
+.form-button{width:100%;margin-top:22px}
+#preview{
+ display:none;
+ max-width:800px;
+ margin:30px auto;
+ padding:35px;
+ background:white;
+ border:1px solid #ddd;
+ color:#26354b;
+}
+#preview h1{color:#173d73;margin-bottom:5px}
+#preview h3{
+ color:#245ab0;
+ border-bottom:1px solid #dce4f0;
+ padding-bottom:6px;
+ margin-top:25px;
+}
+#preview p{line-height:1.6;white-space:pre-line}
+.preview-actions{
+ display:flex;
+ gap:12px;
+ margin-top:20px;
+ flex-wrap:wrap;
+}
+.preview-actions button{flex:1;min-width:150px}
+.secondary{background:var(--navy)}
+footer{
+ text-align:center;
+ padding:30px;
+ background:var(--navy);
+ color:white;
+}
+footer p{color:#c6d4e9}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .builder{padding:18px}
+ .hero{padding:60px 6%}
+ nav{padding:16px 5%}
+}
+@media print{
+ body{background:white}
+ nav,.hero,section,footer,.preview-actions{display:none!important}
+ #preview{
+  display:block!important;
+  margin:0;
+  padding:15px;
+  border:0;
+  max-width:none;
+ }
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>SmartCV</h1>
-<p>Build a professional CV in minutes.</p>
+
+<nav>
+ <div class="logo">Smart<span>CV.</span></div>
+ <a href="#builder">Create CV</a>
+</nav>
+
+<header class="hero">
+ <h1>Your Next Opportunity Starts Here.</h1>
+ <p>
+ Build a professional CV that presents your education,
+ experience and skills with clarity. Make your next application count.
+ </p>
+ <a href="#builder" class="button">Create My CV →</a>
 </header>
-<main>
-<div class="card">
-<h2>Create your CV</h2>
-<form id="cvForm">
-<label>Full name</label>
-<input id="name" required placeholder="Your full name">
-<label>Email address</label>
-<input id="email" type="email" required placeholder="Your email">
-<label>Phone number</label>
-<input id="phone" placeholder="Your phone number">
-<label>Professional summary</label>
-<textarea id="summary" placeholder="Tell employers about yourself"></textarea>
-<label>Education</label>
-<textarea id="education" placeholder="Your education"></textarea>
-<label>Work experience</label>
-<textarea id="experience" placeholder="Your experience"></textarea>
-<label>Skills</label>
-<textarea id="skills" placeholder="Your skills"></textarea>
-<button type="submit">Generate my CV</button>
-</form>
-</div>
-<div id="preview">
-<h1 id="pname"></h1>
-<p id="pcontact"></p>
-<h3>Professional Summary</h3><p id="psummary"></p>
-<h3>Education</h3><p id="peducation"></p>
-<h3>Experience</h3><p id="pexperience"></p>
-<h3>Skills</h3><p id="pskills"></p>
-<button class="hide-print" onclick="window.print()">Download / Print CV</button>
-</div>
-</main>
+
+<section>
+ <div class="section-title">
+  <h2>A Better Way to Build Your CV</h2>
+  <p>Everything you need to create and present your professional profile.</p>
+ </div>
+
+ <div class="features">
+  <div class="feature">
+   <h3>01. Simple Creation</h3>
+   <p>Enter your details in a straightforward form without complicated steps.</p>
+  </div>
+  <div class="feature">
+   <h3>02. Professional Layout</h3>
+   <p>Present your qualifications and experience in a clean, organised format.</p>
+  </div>
+  <div class="feature">
+   <h3>03. PDF Export</h3>
+   <p>Generate a PDF version of your CV for job applications.</p>
+  </div>
+ </div>
+</section>
+
+<section id="builder">
+ <div class="section-title">
+  <h2>Create Your Professional CV</h2>
+  <p>Complete the fields below to generate your CV.</p>
+ </div>
+
+ <div class="builder">
+  <form id="cvForm">
+   <div class="grid">
+    <div class="full">
+     <label>Full Name *</label>
+     <input id="name" required placeholder="Enter your full name">
+    </div>
+
+    <div>
+     <label>Email Address *</label>
+     <input id="email" type="email" required placeholder="name@example.com">
+    </div>
+
+    <div>
+     <label>Phone Number</label>
+     <input id="phone" placeholder="+233 ...">
+    </div>
+
+    <div class="full">
+     <label>Professional Title</label>
+     <input id="jobtitle" placeholder="e.g. Software Developer">
+    </div>
+
+    <div class="full">
+     <label>Professional Summary</label>
+     <textarea id="summary" placeholder="Write a short introduction about your professional background."></textarea>
+    </div>
+
+    <div class="full">
+     <label>Education</label>
+     <textarea id="education" placeholder="Institution, qualification and dates"></textarea>
+    </div>
+
+    <div class="full">
+     <label>Work Experience</label>
+     <textarea id="experience" placeholder="Job title, organisation, dates and responsibilities"></textarea>
+    </div>
+
+    <div class="full">
+     <label>Skills</label>
+     <textarea id="skills" placeholder="List your relevant skills"></textarea>
+    </div>
+
+    <div class="full">
+     <label>CV Style</label>
+     <select id="style">
+      <option value="blue">Professional Blue</option>
+      <option value="classic">Classic Black</option>
+      <option value="modern">Modern Green</option>
+     </select>
+    </div>
+   </div>
+
+   <button class="button form-button" type="submit">
+    Generate My CV →
+   </button>
+  </form>
+ </div>
+
+ <div id="preview">
+  <h1 id="pname"></h1>
+  <h3 id="ptitle"></h3>
+  <p id="pcontact"></p>
+
+  <h3>Professional Summary</h3>
+  <p id="psummary"></p>
+
+  <h3>Education</h3>
+  <p id="peducation"></p>
+
+  <h3>Work Experience</h3>
+  <p id="pexperience"></p>
+
+  <h3>Skills</h3>
+  <p id="pskills"></p>
+
+  <div class="preview-actions">
+   <button class="button" type="button" onclick="downloadCV()">
+    Download PDF
+   </button>
+   <button class="button secondary" type="button" onclick="window.print()">
+    Print CV
+   </button>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="logo" style="color:white">Smart<span>CV.</span></div>
+ <p>Helping you present your potential with confidence.</p>
+ <p>© 2027 SmartCV. All rights reserved.</p>
+</footer>
+
 <script>
 const form = document.getElementById("cvForm");
 
 form.addEventListener("submit", function(event) {
-    event.preventDefault();
+ event.preventDefault();
 
-    document.getElementById("pname").textContent =
-        document.getElementById("name").value;
+ const fields = ["name","summary","education","experience","skills"];
 
-    document.getElementById("pcontact").textContent =
-        document.getElementById("email").value + " | " +
-        document.getElementById("phone").value;
+ fields.forEach(function(field) {
+  document.getElementById("p"+field).textContent =
+   document.getElementById(field).value || "Not provided";
+ });
 
-    ["summary", "education", "experience", "skills"].forEach(function(field) {
-        document.getElementById("p" + field).textContent =
-            document.getElementById(field).value;
-    });
+ document.getElementById("ptitle").textContent =
+  document.getElementById("jobtitle").value;
 
-    document.getElementById("preview").style.display = "block";
+ document.getElementById("pcontact").textContent =
+  document.getElementById("email").value +
+  (document.getElementById("phone").value
+   ? " | " + document.getElementById("phone").value : "");
+
+ const style = document.getElementById("style").value;
+ const preview = document.getElementById("preview");
+
+ const colours = {
+  blue:"#245ab0",
+  classic:"#222222",
+  modern:"#23765b"
+ };
+
+ preview.querySelector("h1").style.color = colours[style];
+
+ preview.style.display = "block";
+ preview.scrollIntoView({behavior:"smooth"});
 });
+
+function downloadCV() {
+ const preview = document.getElementById("preview");
+
+ if (!window.html2pdf) {
+  alert("PDF service unavailable. Please use Print CV instead.");
+  return;
+ }
+
+ html2pdf().set({
+  margin:10,
+  filename:"SmartCV-Professional-CV.pdf",
+  image:{type:"jpeg",quality:0.98},
+  html2canvas:{scale:2},
+  jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+ }).from(preview).save();
+}
 </script>
+
 </body>
 </html>
