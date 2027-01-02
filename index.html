@@ -4,23 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="BusinessPro - Professional services and solutions for modern businesses.">
-<title>BusinessPro | Grow Your Business</title>
+<meta name="description" content="A professional, customizable business website template.">
+<title>BusinessPro | Professional Business Template</title>
 
 <style>
 :root {
-  --navy: #101d35;
-  --blue: #3168ed;
-  --light: #f5f7fc;
-  --text: #26344b;
+  --primary: #2459d3;
+  --dark: #101c35;
+  --light: #f4f7fc;
+  --text: #29364b;
   --muted: #718096;
   --white: #ffffff;
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
   scroll-behavior: smooth;
 }
 
@@ -28,231 +28,195 @@ body {
   font-family: Arial, sans-serif;
   color: var(--text);
   line-height: 1.7;
-  background: white;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
 }
 
 header {
-  background: white;
   position: sticky;
   top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 15px rgba(0,0,0,.05);
+  z-index: 10;
+  background: white;
+  box-shadow: 0 2px 15px #0000000c;
 }
 
 nav {
-  max-width: 1150px;
-  margin: auto;
-  padding: 18px 22px;
+  min-height: 75px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .logo {
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 800;
-  color: var(--navy);
+  color: var(--dark);
 }
 
-.logo span { color: var(--blue); }
+.logo span { color: var(--primary); }
 
 .nav-links {
   display: flex;
-  gap: 27px;
   align-items: center;
+  gap: 25px;
 }
 
 .nav-links a {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: bold;
 }
 
-.nav-links a:hover { color: var(--blue); }
+.nav-links a:hover { color: var(--primary); }
 
-.menu-btn {
+.menu {
   display: none;
   background: none;
   border: 0;
-  font-size: 26px;
-  cursor: pointer;
+  font-size: 25px;
 }
 
 .hero {
-  background: linear-gradient(120deg,#101d35,#1d3d71);
+  background: linear-gradient(120deg,#101c35,#244b8d);
   color: white;
-  padding: 110px 22px;
+  padding: 115px 0;
 }
 
-.hero-inner {
-  max-width: 1100px;
-  margin: auto;
-}
-
-.hero-label {
-  color: #a9c4ff;
-  font-size: 13px;
-  font-weight: bold;
+.eyebrow {
+  color: #a9c6ff;
+  font-size: 12px;
   letter-spacing: 2px;
+  font-weight: bold;
   text-transform: uppercase;
 }
 
 .hero h1 {
-  font-size: clamp(38px,6vw,65px);
-  line-height: 1.13;
-  max-width: 720px;
+  font-size: clamp(40px,6vw,66px);
+  line-height: 1.15;
+  max-width: 750px;
   margin: 20px 0;
 }
 
 .hero p {
-  color: #d5deef;
-  max-width: 570px;
-  font-size: 17px;
-  margin-bottom: 32px;
+  color: #d4deef;
+  max-width: 580px;
+  margin-bottom: 30px;
 }
 
-.btn {
+.button {
   display: inline-block;
-  padding: 14px 25px;
-  border-radius: 7px;
-  background: var(--blue);
+  background: var(--primary);
   color: white;
+  padding: 13px 23px;
+  border-radius: 6px;
   font-weight: bold;
-  transition: .2s;
+  border: none;
+  cursor: pointer;
 }
 
-.btn:hover {
-  background: #2053cf;
-  transform: translateY(-2px);
-}
+.button:hover { opacity: .88; }
 
-.btn-outline {
+.button-light {
   background: transparent;
-  border: 1px solid #ffffff80;
-  margin-left: 10px;
+  border: 1px solid #ffffff90;
+  margin-left: 8px;
 }
 
-.btn-outline:hover { background: white; color: var(--navy); }
+section { padding: 85px 0; }
 
-section {
-  padding: 85px 22px;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-}
-
-.section-heading {
+.heading {
   text-align: center;
   max-width: 650px;
   margin: 0 auto 45px;
 }
 
-.section-heading h2 {
-  color: var(--navy);
+.heading h2 {
+  color: var(--dark);
   font-size: 34px;
-  line-height: 1.3;
-  margin-bottom: 13px;
+  margin: 10px 0;
 }
 
-.section-heading p { color: var(--muted); }
+.heading p { color: var(--muted); }
 
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 55px;
+  gap: 45px;
   align-items: center;
 }
 
-.about-panel {
+.about-box {
+  padding: 38px;
+  border-radius: 14px;
   background: var(--light);
-  border-radius: 16px;
-  padding: 40px;
 }
 
-.about-panel h3 {
+.about-box h3 {
+  color: var(--dark);
   font-size: 25px;
-  color: var(--navy);
   margin-bottom: 15px;
 }
 
-.about-panel p { color: var(--muted); }
-
-.about-list {
-  list-style: none;
-  margin-top: 20px;
-}
-
-.about-list li { margin: 12px 0; }
-
-.about-list li::before {
-  content: "✓";
-  color: var(--blue);
-  font-weight: bold;
-  margin-right: 10px;
-}
+.about-box p { color: var(--muted); }
 
 .services { background: var(--light); }
 
 .service-grid {
   display: grid;
   grid-template-columns: repeat(3,1fr);
-  gap: 23px;
+  gap: 22px;
 }
 
 .service-card {
   background: white;
   padding: 30px;
   border-radius: 12px;
-  border: 1px solid #e9edf5;
+  border: 1px solid #e6eaf2;
   transition: .2s;
 }
 
 .service-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 30px #101d3510;
+  box-shadow: 0 10px 25px #0000000c;
 }
 
 .service-icon {
   font-size: 32px;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
 .service-card h3 {
-  color: var(--navy);
+  color: var(--dark);
   margin-bottom: 10px;
 }
 
-.service-card p { color: var(--muted); font-size: 14px; }
+.service-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
 
-.why-grid {
+.features {
   display: grid;
   grid-template-columns: repeat(3,1fr);
   gap: 25px;
   text-align: center;
 }
 
-.why-item {
-  padding: 25px;
-}
+.feature { padding: 25px; }
 
-.why-item h3 {
-  color: var(--navy);
+.feature h3 {
+  color: var(--dark);
   margin: 12px 0;
 }
 
-.why-item p {
-  color: var(--muted);
-  font-size: 14px;
-}
+.feature p { color: var(--muted); }
 
 .cta {
-  background: var(--navy);
+  background: var(--dark);
   color: white;
   text-align: center;
 }
@@ -263,32 +227,25 @@ section {
 }
 
 .cta p {
-  color: #ccd7e9;
+  color: #d0d9e8;
   margin-bottom: 25px;
 }
 
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 45px;
+  gap: 40px;
 }
 
 .contact-info h3 {
-  color: var(--navy);
   font-size: 25px;
+  color: var(--dark);
   margin-bottom: 15px;
 }
 
-.contact-info p {
-  color: var(--muted);
-  margin-bottom: 15px;
-}
+.contact-info p { color: var(--muted); }
 
-.contact-details {
-  margin-top: 25px;
-}
-
-.contact-details div { margin: 13px 0; }
+.contact-info div { margin: 15px 0; }
 
 .contact-form {
   display: grid;
@@ -298,33 +255,20 @@ section {
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  padding: 15px;
-  border: 1px solid #dce2ed;
-  border-radius: 7px;
+  padding: 14px;
+  border: 1px solid #dce2ec;
+  border-radius: 6px;
   font: inherit;
-  outline: none;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-color: var(--blue);
 }
 
 .contact-form textarea {
-  min-height: 140px;
-  resize: vertical;
-}
-
-.contact-form button {
-  border: 0;
-  cursor: pointer;
-  font: inherit;
+  min-height: 130px;
 }
 
 footer {
-  background: #0b162a;
-  color: #c4cede;
-  padding: 30px 22px;
+  background: #0b1426;
+  color: #cbd5e1;
+  padding: 30px 0;
   text-align: center;
   font-size: 13px;
 }
@@ -333,206 +277,192 @@ footer strong { color: white; }
 
 .whatsapp {
   position: fixed;
-  bottom: 22px;
-  right: 22px;
+  bottom: 20px;
+  right: 20px;
   background: #20bd68;
   color: white;
-  padding: 13px 18px;
+  padding: 12px 17px;
   border-radius: 30px;
   font-weight: bold;
-  box-shadow: 0 5px 20px #0003;
-  z-index: 99;
+  z-index: 9;
 }
 
 @media(max-width:750px) {
-  .menu-btn { display: block; }
+  .menu { display: block; }
 
   .nav-links {
     display: none;
     position: absolute;
-    top: 65px;
+    top: 75px;
     left: 0;
     width: 100%;
     background: white;
-    padding: 22px;
+    padding: 25px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
-    box-shadow: 0 10px 15px #00000010;
   }
 
   .nav-links.open { display: flex; }
 
-  .hero { padding: 85px 22px; }
-
-  .hero h1 { font-size: 43px; }
-
-  .btn-outline {
-    margin: 12px 0 0;
-  }
-
   .about-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
+  .contact-grid { grid-template-columns: 1fr; }
 
   .service-grid,
-  .why-grid {
-    grid-template-columns: 1fr;
-  }
+  .features { grid-template-columns: 1fr; }
 
-  section { padding: 65px 20px; }
+  .hero { padding: 85px 0; }
 
-  .section-heading h2 { font-size: 29px; }
+  section { padding: 65px 0; }
+
+  .button-light { margin: 12px 0 0; }
 }
 </style>
 </head>
 
 <body>
 
+<!--
+BUSINESSPRO CUSTOMIZATION GUIDE
+
+1. Change the business name in the logo and footer.
+2. Change the hero heading and description.
+3. Edit the About section.
+4. Change the six service cards.
+5. Add the real business email.
+6. Replace the WhatsApp number in the script.
+7. Update the page title and description.
+-->
+
 <header>
+<div class="container">
 <nav>
   <a href="#home" class="logo">Business<span>Pro.</span></a>
 
-  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <button class="menu" id="menu" aria-label="Open menu">☰</button>
 
-  <div class="nav-links" id="navLinks">
+  <div class="nav-links" id="links">
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#services">Services</a>
-    <a href="#why-us">Why Us</a>
+    <a href="#why">Why Us</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
+</div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
-<div class="hero-inner">
-  <span class="hero-label">Professional Business Solutions</span>
-  <h1>Helping Your Business Move Forward.</h1>
+<div class="container">
+  <span class="eyebrow">Welcome to our business</span>
+  <h1>Building Better Solutions for Your Future.</h1>
   <p>
-    We provide practical solutions designed to help businesses
-    grow, serve customers and build a stronger future.
+    We help businesses move forward with professional services,
+    practical solutions and a commitment to quality.
   </p>
-  <a href="#services" class="btn">Explore Our Services</a>
-  <a href="#contact" class="btn btn-outline">Contact Us</a>
+  <a href="#services" class="button">Explore Services</a>
+  <a href="#contact" class="button button-light">Contact Us</a>
 </div>
 </section>
 
 <section id="about">
 <div class="container about-grid">
+  <div>
+    <span class="eyebrow">About Our Company</span>
+    <h2 style="font-size:34px;color:#101c35;margin:15px 0;">
+      A Better Way to Do Business.
+    </h2>
+    <p style="color:#718096;">
+      Introduce your company here. Explain what you do,
+      who you serve and what makes your business valuable.
+      Replace this sample text with your own company story.
+    </p>
+  </div>
 
-<div>
-  <span class="hero-label">Who We Are</span>
-  <h2 style="font-size:34px;color:#101d35;margin:12px 0;">
-    Your Business Deserves a Better Partner.
-  </h2>
-  <p style="color:#718096;">
-    BusinessPro is a business website template created to
-    demonstrate a professional online presence for modern
-    businesses. Customize this section with your company's
-    real story, mission and experience.
-  </p>
-  <ul class="about-list">
-    <li>Customer-focused solutions</li>
-    <li>Professional service delivery</li>
-    <li>Clear communication</li>
-    <li>A commitment to improvement</li>
-  </ul>
-</div>
-
-<div class="about-panel">
-  <h3>Building Better Business Experiences</h3>
-  <p>
-    Every business has a unique vision. Our goal is to help
-    communicate that vision clearly and professionally through
-    quality services and meaningful customer relationships.
-  </p>
-</div>
-
+  <div class="about-box">
+    <h3>Our Mission</h3>
+    <p>
+      To provide valuable services, build meaningful
+      relationships and help our customers achieve their goals.
+    </p>
+  </div>
 </div>
 </section>
 
 <section class="services" id="services">
 <div class="container">
-  <div class="section-heading">
-    <span class="hero-label">What We Offer</span>
+  <div class="heading">
+    <span class="eyebrow">What We Do</span>
     <h2>Our Services</h2>
-    <p>
-      Explore the services we offer to support your business needs.
-      Replace these examples with your actual services.
-    </p>
+    <p>Showcase your main business services below.</p>
   </div>
 
   <div class="service-grid">
-
-    <div class="service-card">
+    <article class="service-card">
       <div class="service-icon">💼</div>
       <h3>Business Consulting</h3>
-      <p>Practical guidance to help businesses identify opportunities and improve their operations.</p>
-    </div>
+      <p>Professional guidance and practical business solutions.</p>
+    </article>
 
-    <div class="service-card">
+    <article class="service-card">
       <div class="service-icon">💻</div>
       <h3>Digital Solutions</h3>
-      <p>Modern digital solutions that help businesses establish and improve their online presence.</p>
-    </div>
+      <p>Digital services that support your business operations.</p>
+    </article>
 
-    <div class="service-card">
+    <article class="service-card">
       <div class="service-icon">📈</div>
-      <h3>Business Growth</h3>
-      <p>Ideas and strategies designed to support long-term business development.</p>
-    </div>
+      <h3>Growth Strategy</h3>
+      <p>Ideas and strategies for sustainable business growth.</p>
+    </article>
 
-    <div class="service-card">
+    <article class="service-card">
       <div class="service-icon">🤝</div>
       <h3>Customer Support</h3>
-      <p>Professional communication and support to create better customer experiences.</p>
-    </div>
+      <p>Reliable communication and customer assistance.</p>
+    </article>
 
-    <div class="service-card">
+    <article class="service-card">
       <div class="service-icon">🎯</div>
       <h3>Planning</h3>
-      <p>Organized planning to help businesses work towards their objectives.</p>
-    </div>
+      <p>Organized solutions designed around your objectives.</p>
+    </article>
 
-    <div class="service-card">
+    <article class="service-card">
       <div class="service-icon">🌐</div>
-      <h3>Online Presence</h3>
-      <p>Professional website solutions to help businesses become more visible online.</p>
-    </div>
-
+      <h3>Online Services</h3>
+      <p>Professional services to improve your online presence.</p>
+    </article>
   </div>
 </div>
 </section>
 
-<section id="why-us">
+<section id="why">
 <div class="container">
-  <div class="section-heading">
-    <span class="hero-label">Our Commitment</span>
+  <div class="heading">
+    <span class="eyebrow">Our Values</span>
     <h2>Why Choose Us?</h2>
-    <p>A professional approach built around the needs of your business.</p>
+    <p>Show customers what makes your business different.</p>
   </div>
 
-  <div class="why-grid">
-    <div class="why-item">
+  <div class="features">
+    <div class="feature">
       <div class="service-icon">⭐</div>
       <h3>Quality</h3>
-      <p>We value quality in every aspect of our work.</p>
+      <p>We value quality and attention to detail.</p>
     </div>
 
-    <div class="why-item">
+    <div class="feature">
       <div class="service-icon">⚡</div>
       <h3>Efficiency</h3>
-      <p>We believe in practical solutions and clear processes.</p>
+      <p>We believe in practical and effective solutions.</p>
     </div>
 
-    <div class="why-item">
+    <div class="feature">
       <div class="service-icon">🔒</div>
       <h3>Trust</h3>
-      <p>We value honesty, transparency and strong relationships.</p>
+      <p>We believe in honest and transparent relationships.</p>
     </div>
   </div>
 </div>
@@ -540,44 +470,38 @@ footer strong { color: white; }
 
 <section class="cta">
 <div class="container">
-  <h2>Ready to Take the Next Step?</h2>
-  <p>Let's discuss how we can help your business move forward.</p>
-  <a href="#contact" class="btn">Get in Touch</a>
+  <h2>Let's Work Together</h2>
+  <p>Tell us what you need. We would love to hear from you.</p>
+  <a href="#contact" class="button">Get in Touch</a>
 </div>
 </section>
 
 <section id="contact">
 <div class="container">
-  <div class="section-heading">
-    <span class="hero-label">Contact Us</span>
-    <h2>Let's Talk About Your Business</h2>
-    <p>Send us a message and let's start a conversation.</p>
+  <div class="heading">
+    <span class="eyebrow">Contact Us</span>
+    <h2>Start a Conversation</h2>
+    <p>Make it easy for customers to reach your business.</p>
   </div>
 
   <div class="contact-grid">
     <div class="contact-info">
-      <h3>Get In Touch</h3>
-      <p>
-        Have a question or want to learn more about our services?
-        Contact us using the details below.
-      </p>
-
-      <div class="contact-details">
-        <div>📧 Email: hello@example.com</div>
-        <div>📞 Phone: +233 XX XXX XXXX</div>
-        <div>📍 Location: Ghana</div>
-      </div>
+      <h3>We Are Here to Help</h3>
+      <p>Contact our team using the details below.</p>
+      <div>📧 hello@example.com</div>
+      <div>📍 Ghana</div>
+      <div>📞 +233 XX XXX XXXX</div>
     </div>
 
     <form class="contact-form" id="contactForm">
-      <input type="text" id="name" placeholder="Your Name" required>
-      <input type="email" id="email" placeholder="Your Email" required>
-      <input type="text" id="subject" placeholder="Subject" required>
+      <input id="name" placeholder="Your Name" required>
+      <input id="email" type="email" placeholder="Your Email" required>
+      <input id="subject" placeholder="Subject" required>
       <textarea id="message" placeholder="Your Message" required></textarea>
-      <button type="submit" class="btn">Send Message</button>
-      <p style="font-size:12px;color:#718096;">
-        This demo form opens your email application to send the message.
-      </p>
+      <button class="button" type="submit">Send Message</button>
+      <small style="color:#718096;">
+        This demo uses your device's email application.
+      </small>
     </form>
   </div>
 </div>
@@ -586,30 +510,37 @@ footer strong { color: white; }
 </main>
 
 <footer>
-  <p><strong>BusinessPro.</strong> — Professional Business Solutions</p>
+<div class="container">
+  <p><strong>BusinessPro.</strong> Professional Business Website Template.</p>
   <p>© <span id="year"></span> BusinessPro. All rights reserved.</p>
+</div>
 </footer>
 
-<a class="whatsapp" id="whatsappLink" href="#" target="_blank" rel="noopener">
-  WhatsApp Us
-</a>
+<a href="#" class="whatsapp" id="whatsapp">WhatsApp Us</a>
 
 <script>
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+const menu = document.getElementById("menu");
+const links = document.getElementById("links");
 
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
+menu.addEventListener("click", () => {
+  links.classList.toggle("open");
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
+    links.classList.remove("open");
   });
 });
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
+// CUSTOMIZE THESE DETAILS BEFORE SELLING
+const BUSINESS_EMAIL = "hello@example.com";
+const WHATSAPP_NUMBER = "233000000000";
+
+document.getElementById("whatsapp").href =
+  "https://wa.me/" + WHATSAPP_NUMBER;
 
 document.getElementById("contactForm").addEventListener("submit", function(e) {
   e.preventDefault();
@@ -619,16 +550,16 @@ document.getElementById("contactForm").addEventListener("submit", function(e) {
   const subject = document.getElementById("subject").value;
   const message = document.getElementById("message").value;
 
-  const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+  const body =
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\n\n" + message;
 
   window.location.href =
-    "mailto:hello@example.com?subject=" +
-    encodeURIComponent(subject) +
+    "mailto:" + BUSINESS_EMAIL +
+    "?subject=" + encodeURIComponent(subject) +
     "&body=" + encodeURIComponent(body);
 });
-
-document.getElementById("whatsappLink").href =
-  "https://wa.me/233000000000";
 </script>
 
 </body>
