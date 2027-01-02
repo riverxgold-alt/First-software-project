@@ -56,15 +56,25 @@ h2{margin-top:0}
 </div>
 </main>
 <script>
-document.getElementById('cvForm').onsubmit=function(e){
-e.preventDefault();
-['name','email','phone','summary','education','experience','skills'].forEach(id=>{
-document.getElementById('p'+id).textContent=document.getElementById(id).value;
+const form = document.getElementById("cvForm");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("pname").textContent =
+        document.getElementById("name").value;
+
+    document.getElementById("pcontact").textContent =
+        document.getElementById("email").value + " | " +
+        document.getElementById("phone").value;
+
+    ["summary", "education", "experience", "skills"].forEach(function(field) {
+        document.getElementById("p" + field).textContent =
+            document.getElementById(field).value;
+    });
+
+    document.getElementById("preview").style.display = "block";
 });
-document.getElementById('pcontact').textContent=
-document.getElementById('email').value+' | '+document.getElementById('phone').value;
-document.getElementById('preview').style.display='block';
-};
 </script>
 </body>
 </html>
