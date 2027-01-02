@@ -328,22 +328,34 @@ form.addEventListener("submit", function(event) {
  preview.scrollIntoView({behavior:"smooth"});
 });
 
+
 function downloadCV() {
- const preview = document.getElementById("preview");
+  const preview = document.getElementById("preview");
 
- if (!window.html2pdf) {
-  alert("PDF service unavailable. Please use Print CV instead.");
-  return;
- }
+  if (!preview || preview.style.display === "none") {
+    alert("Please generate your CV first.");
+    return;
+  }
 
- html2pdf().set({
-  margin:10,
-  filename:"SmartCV-Professional-CV.pdf",
-  image:{type:"jpeg",quality:0.98},
-  html2canvas:{scale:2},
-  jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
- }).from(preview).save();
+  const options = {
+    margin: 10,
+    filename: "SmartCV-Professional-CV.pdf",
+    image: { type: "jpeg", quality: 1 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#ffffff"
+    },
+    jsPDF: {
+      unit: "mm",
+      format: "a4",
+      orientation: "portrait"
+    }
+  };
+
+  html2pdf().set(options).from(preview).save();
 }
+
 </script>
 
 </body>
